@@ -5,11 +5,11 @@
 	"info": {
 		"0000": {
 			"ProductVersion": "0.1.0",
-			"CompanyName": "My Company",
-			"FileDescription": "A download-lark-docs application",
-			"LegalCopyright": "© 2026, My Company",
-			"ProductName": "My Product",
-			"Comments": "This is a comment"
+			"CompanyName": "Local",
+			"FileDescription": "并发下载飞书 Wiki 文档目录",
+			"LegalCopyright": "(c) 2026",
+			"ProductName": "飞书文档下载",
+			"Comments": "飞书文档下载"
 		}
 	}
 }

@@ -19,15 +19,14 @@ async function copy(label: string, command: string) {
     <nav><RouterLink to="/">← 返回下载器</RouterLink><span>使用说明</span></nav>
     <header class="guide-hero">
       <div class="guide-icon"><img src="/lark-docs.svg" alt="飞书文档下载器图标" /></div>
-      <p class="eyebrow">QUICK START</p><h1>三步开始下载</h1>
-      <p>首次使用需要安装飞书 CLI，并授权读取与导出文档。整个过程通常只需几分钟。</p>
+      <div class="guide-copy"><p class="eyebrow">QUICK START</p><h1>三步开始下载</h1><p>安装飞书 CLI，授权读取与导出文档，即可开始使用。</p></div>
     </header>
     <section class="steps">
       <article class="step-card"><div class="step-number">1</div><div class="step-content"><h2>安装飞书 CLI</h2><p>打开系统终端，运行安装命令，并按提示完成应用配置。</p><div class="command"><code>{{ installCommand }}</code><button @click="copy('install', installCommand)">{{ copied === 'install' ? '已复制' : '复制' }}</button></div></div></article>
       <article class="step-card featured"><div class="step-number">2</div><div class="step-content"><h2>授权文档权限 <span>必需</span></h2><p>运行后在浏览器确认授权。下载器仅申请读取内容、导出文档和读取文件元数据的权限。</p><div class="command"><code>{{ authCommand }}</code><button @click="copy('auth', authCommand)">{{ copied === 'auth' ? '已复制' : '复制' }}</button></div><div class="scope-list"><span>读取文档内容</span><span>导出文档</span><span>读取云盘元数据</span></div></div></article>
       <article class="step-card"><div class="step-number">3</div><div class="step-content"><h2>确认安装与授权</h2><p>能看到 CLI 版本和当前账号信息，即表示准备完成。</p><div class="command"><code>{{ verifyCommand }}</code><button @click="copy('verify', verifyCommand)">{{ copied === 'verify' ? '已复制' : '复制' }}</button></div></div></article>
     </section>
-    <section class="ready-card"><div><strong>准备完成</strong><p>粘贴飞书 Wiki 链接，选择保存目录，然后开始下载。</p></div><RouterLink to="/">打开下载器 →</RouterLink></section>
+    <section class="ready-card"><div><strong>准备完成</strong><p>粘贴飞书 Wiki 链接，选择保存目录，然后开始下载。</p></div></section>
     <p class="tip">遇到 <code>missing_scope</code> 时，重新执行第 2 步并在浏览器完成授权即可。</p>
   </main>
 </template>
@@ -37,14 +36,26 @@ async function copy(label: string, command: string) {
 </style>
 
 <style scoped>
-.guide-shell { max-width: 1080px; height: 100%; padding: 20px 36px 16px; overflow: hidden; }
-.guide-hero { padding: 6px 20px 9px; }
-.guide-hero h1 { font-size: 30px; }
-.guide-icon { width: 56px; height: 56px; margin-bottom: 12px; }
-.guide-icon img { width: 50px; height: 50px; }
+.guide-shell { max-width: 1080px; height: 100%; padding: 50px 30px 12px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.guide-hero { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; padding: 8px 12px 12px; }
+.guide-copy .eyebrow { margin-bottom: 2px; }
+.guide-copy h1 { font-size: 25px; }
+.guide-copy > p:last-child { margin: 3px 0 0; color: #75828b; font-size: 11px; }
+.guide-icon { flex: 0 0 auto; width: 54px; height: 54px; margin: 0; }
+.guide-icon img { width: 48px; height: 48px; }
 .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.step-card { flex-direction: column; gap: 8px; padding: 14px; }
+.step-card { flex-direction: column; gap: 7px; padding: 12px 14px; }
+.step-number { width: 30px; height: 30px; flex-basis: 30px; }
+.step-content h2 { margin-bottom: 3px; font-size: 14px; }
+.step-content > p { margin-bottom: 8px; font-size: 10px; line-height: 1.45; }
 .command { align-items: flex-start; }
-.ready-card { margin-top: 10px; padding: 12px 20px; }
-.tip { margin-top: 12px; }
+.command { padding: 9px 10px; }
+.command code { font-size: 9px; line-height: 1.45; }
+.command button { padding: 5px 8px; }
+.scope-list { gap: 4px; margin-top: 6px; }
+.scope-list span { padding: 3px 6px; font-size: 8px; }
+.ready-card { margin-top: 9px; padding: 10px 18px; }
+.ready-card p { margin-top: 2px; }
+.ready-card a { padding: 8px 12px; }
+.tip { margin-top: 7px; font-size: 9px; }
 </style>

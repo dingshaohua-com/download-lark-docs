@@ -6,11 +6,11 @@ version: '3'
 # This information is used to generate the build assets.
 info:
   companyName: "Local"
-  productName: "飞书文档下载器"
+  productName: "飞书文档下载"
   productIdentifier: "local.feishu.docdownloader"
   description: "并发下载飞书 Wiki 文档目录"
   copyright: "(c) 2026"
-  comments: "Feishu Wiki Downloader"
+  comments: "飞书文档下载"
   version: "0.1.0"
   # cfBundleIconName: "appicon" # The macOS icon name in Assets.car icon bundles (optional)
   #                               # Should match the name of your .icon file without the extension

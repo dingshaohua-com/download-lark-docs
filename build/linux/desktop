@@ -1,13 +1,13 @@
 [Desktop Entry]
 Version=1.0
-Name=My Product
-Comment=A download-lark-docs application
+Name=飞书文档下载
+Comment=并发下载飞书 Wiki 文档目录
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/download-lark-docs %u
+Exec=/usr/local/bin/飞书文档下载 %u
 Terminal=false
 Type=Application
-Icon=download-lark-docs
+Icon=飞书文档下载
 Categories=Utility;
-StartupWMClass=download-lark-docs
+StartupWMClass=飞书文档下载
 
  

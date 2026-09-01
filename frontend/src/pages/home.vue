@@ -45,7 +45,7 @@ async function cancelDownload() { await AppService.CancelDownload(); logs.value.
   <main class="shell">
     <header class="hero">
       <div class="brand-mark"><img src="/lark-docs.svg" alt="飞书文档下载器图标" /></div>
-      <div><h2>飞书文档下载器</h2><p class="subtitle">并发下载整个 Wiki 目录，保留层级、图片与独立资源目录。</p></div>
+      <div><h2>飞书文档下载</h2><p class="subtitle">并发下载整个 Wiki 目录，保留层级、图片与独立资源目录。</p></div>
       <div class="hero-actions"><RouterLink class="guide-link" to="/about">使用说明</RouterLink><div class="status-pill" :class="{ active: running }"><span></span>{{ running ? "下载中" : "就绪" }}</div></div>
     </header>
     <section class="grid">
