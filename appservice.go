@@ -8,17 +8,27 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/adrg/xdg"
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
 type ExecCLI struct{ Path string }
 
 func (e ExecCLI) Run(ctx context.Context, args ...string) ([]byte, error) {
+	return e.run(ctx, "", args...)
+}
+
+func (e ExecCLI) RunInDir(ctx context.Context, dir string, args ...string) ([]byte, error) {
+	return e.run(ctx, dir, args...)
+}
+
+func (e ExecCLI) run(ctx context.Context, dir string, args ...string) ([]byte, error) {
 	path := e.Path
 	if path == "" {
-		path = "feishu-cli"
+		path = "lark-cli"
 	}
 	cmd := exec.CommandContext(ctx, path, args...)
+	cmd.Dir = dir
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr
 	if err := cmd.Run(); err != nil {
@@ -35,14 +45,18 @@ type AppService struct {
 	cancel context.CancelFunc
 }
 
+func (s *AppService) DefaultDownloadDirectory() string {
+	return xdg.UserDirs.Download
+}
+
 func (s *AppService) SelectOutputDirectory() (string, error) {
 	return application.Get().Dialog.OpenFile().CanChooseDirectories(true).CanChooseFiles(false).
 		CanCreateDirectories(true).SetTitle("选择飞书文档下载目录").PromptForSingleSelection()
 }
 
 func (s *AppService) CheckEnvironment() error {
-	if _, err := exec.LookPath("feishu-cli"); err != nil {
-		return errors.New("未找到 feishu-cli，请先安装并完成授权")
+	if _, err := exec.LookPath("lark-cli"); err != nil {
+		return errors.New("未找到 lark-cli，请先安装并完成授权")
 	}
 	return nil
 }

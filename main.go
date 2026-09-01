@@ -21,7 +21,7 @@ func main() {
 		Mac:         application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "飞书文档下载器", Width: 1080, Height: 720,
+		Title: "飞书文档下载器", Width: 1000, Height: 550, MinWidth: 920, MinHeight: 540,
 		Mac:              application.MacWindow{InvisibleTitleBarHeight: 50, Backdrop: application.MacBackdropTranslucent, TitleBar: application.MacTitleBarHiddenInset},
 		BackgroundColour: application.NewRGB(245, 247, 250), URL: "/",
 	})

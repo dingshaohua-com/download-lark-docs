@@ -78,13 +78,13 @@ func TestParseNodePayloads(t *testing.T) {
 func TestDownloaderRecursiveConcurrentResumeAndManifest(t *testing.T) {
 	out := t.TempDir()
 	cli := &fakeCLI{outputs: map[string]string{}, failures: map[string]int{}}
-	cli.outputs["wiki get root --output json"] = `{"data":{"node":{"space_id":"sp1","node_token":"root","title":"根","obj_type":"docx","has_child":true}}}`
-	cli.outputs["wiki nodes sp1 --parent root --page-size 50 --output json"] = `{"data":{"items":[{"node_token":"a","parent_node_token":"root","title":"文档A","obj_type":"docx","has_child":false},{"node_token":"b","parent_node_token":"root","title":"目录B","obj_type":"docx","has_child":true}]}}`
-	cli.outputs["wiki nodes sp1 --parent b --page-size 50 --output json"] = `{"data":{"items":[{"node_token":"c","parent_node_token":"b","title":"表格C","obj_type":"sheet","has_child":false}]}}`
+	cli.outputs["wiki +node-get --node-token root --as user --format json"] = `{"data":{"node":{"space_id":"sp1","node_token":"root","title":"根","obj_type":"docx","has_child":true}}}`
+	cli.outputs["wiki +node-list --space-id sp1 --parent-node-token root --page-size 50 --page-all --page-limit 0 --as user --format json"] = `{"data":{"items":[{"node_token":"a","parent_node_token":"root","title":"文档A","obj_type":"docx","has_child":false},{"node_token":"b","parent_node_token":"root","title":"目录B","obj_type":"docx","has_child":true}]}}`
+	cli.outputs["wiki +node-list --space-id sp1 --parent-node-token b --page-size 50 --page-all --page-limit 0 --as user --format json"] = `{"data":{"items":[{"node_token":"c","parent_node_token":"b","title":"表格C","obj_type":"sheet","has_child":false}]}}`
 	for _, token := range []string{"root", "a", "b", "c"} {
-		cli.outputs["wiki export "+token+" --output "+filepath.Join(out, map[string]string{"root": "根.md", "a": "根/文档A.md", "b": "根/目录B.md", "c": "根/目录B/表格C.md"}[token])+" --download-images --assets-dir "+filepath.Join(out, map[string]string{"root": "根.assets", "a": "根/文档A.assets", "b": "根/目录B.assets", "c": "根/目录B/表格C.assets"}[token])] = "ok"
+		cli.outputs["drive +export --token "+token+" --doc-type wiki --file-extension markdown --file-name "+filepath.Base(map[string]string{"root": "根.md", "a": "根/文档A.md", "b": "根/目录B.md", "c": "根/目录B/表格C.md"}[token])+" --output-dir . --overwrite --as user --format json"] = "ok"
 	}
-	cli.failures["wiki export a --output "+filepath.Join(out, "根/文档A.md")+" --download-images --assets-dir "+filepath.Join(out, "根/文档A.assets")] = 1
+	cli.failures["drive +export --token a --doc-type wiki --file-extension markdown --file-name 文档A.md --output-dir . --overwrite --as user --format json"] = 1
 
 	d := NewDownloader(cli)
 	d.Sleep = func(context.Context, time.Duration) error { return nil }
@@ -159,8 +159,11 @@ func TestHelpersAndAppService(t *testing.T) {
 	}
 
 	service := &AppService{}
+	if service.DefaultDownloadDirectory() == "" {
+		t.Fatal("系统默认下载目录不应为空")
+	}
 	if err := service.CheckEnvironment(); err != nil {
-		t.Fatalf("feishu-cli 应已安装: %v", err)
+		t.Fatalf("lark-cli 应已安装: %v", err)
 	}
 	if service.CancelDownload() {
 		t.Fatal("空闲时不应取消成功")

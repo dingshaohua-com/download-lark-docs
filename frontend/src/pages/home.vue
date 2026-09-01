@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { Events } from "@wailsio/runtime";
 import { AppService } from "../../bindings/changeme";
+import { RouterLink } from "vue-router";
 
 type Progress = { completed: number; total: number; title: string; status: string; message: string };
 const wikiURL = ref(""); const outputDir = ref(""); const concurrency = ref(4); const retries = ref(3);
@@ -18,6 +19,10 @@ const unsubscribe = Events.On("download:progress", (event: { data: Progress }) =
   logs.value.unshift(`${label} · ${event.data.title}${event.data.message ? ` · ${event.data.message}` : ""}`);
 });
 onBeforeUnmount(() => unsubscribe());
+onMounted(async () => {
+  try { outputDir.value = await AppService.DefaultDownloadDirectory(); }
+  catch (reason) { error.value = messageOf(reason); }
+});
 const messageOf = (reason: unknown) => reason instanceof Error ? reason.message : String(reason);
 
 async function chooseDirectory() {
@@ -40,8 +45,8 @@ async function cancelDownload() { await AppService.CancelDownload(); logs.value.
   <main class="shell">
     <header class="hero">
       <div class="brand-mark"><img src="/lark-docs.svg" alt="飞书文档下载器图标" /></div>
-      <div><p class="eyebrow">FEISHU WIKI EXPORTER</p><h1>飞书文档下载器</h1><p class="subtitle">并发下载整个 Wiki 目录，保留层级、图片与独立资源目录。</p></div>
-      <div class="status-pill" :class="{ active: running }"><span></span>{{ running ? "下载中" : "就绪" }}</div>
+      <div><h2>飞书文档下载器</h2><p class="subtitle">并发下载整个 Wiki 目录，保留层级、图片与独立资源目录。</p></div>
+      <div class="hero-actions"><RouterLink class="guide-link" to="/about">使用说明</RouterLink><div class="status-pill" :class="{ active: running }"><span></span>{{ running ? "下载中" : "就绪" }}</div></div>
     </header>
     <section class="grid">
       <div class="card form-card">
@@ -64,7 +69,6 @@ async function cancelDownload() { await AppService.CancelDownload(); logs.value.
         <p v-if="result" class="manifest">Manifest：{{ result.manifestPath }}</p>
       </aside>
     </section>
-    <footer>需要先安装 <code>feishu-cli</code> 并执行 <code>feishu-cli auth login</code> 完成用户授权。</footer>
   </main>
 </template>
 
@@ -72,4 +76,7 @@ async function cancelDownload() { await AppService.CancelDownload(); logs.value.
 .brand-mark { background: #fff; box-shadow: 0 12px 30px #3b83ff26; overflow: hidden; }
 .brand-mark img { width: 52px; height: 52px; display: block; }
 .eyebrow { color: #3b83ff; }
+.hero h2 { margin: 0; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 900 !important; -webkit-text-stroke: .25px currentColor; }
+.hero-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.guide-link { color: #3b83ff; text-decoration: none; font-size: 12px; font-weight: 750; padding: 9px 13px; border: 1px solid #d9e5ff; border-radius: 999px; background: #f5f8ff; }
 </style>

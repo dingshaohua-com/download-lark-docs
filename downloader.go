@@ -19,6 +19,10 @@ type CLI interface {
 	Run(context.Context, ...string) ([]byte, error)
 }
 
+type workingDirCLI interface {
+	RunInDir(context.Context, string, ...string) ([]byte, error)
+}
+
 type Node struct {
 	SpaceID     string `json:"space_id"`
 	Token       string `json:"node_token"`
@@ -186,7 +190,7 @@ func (d *Downloader) Download(ctx context.Context, opts DownloadOptions) (Downlo
 		opts.Retries = 0
 	}
 	started := time.Now()
-	rootData, err := d.run(ctx, opts.Profile, "wiki", "get", token, "--output", "json")
+	rootData, err := d.run(ctx, opts.Profile, "wiki", "+node-get", "--node-token", token, "--as", "user", "--format", "json")
 	if err != nil {
 		return DownloadResult{}, friendlyCLIError("读取根节点", err)
 	}
@@ -250,7 +254,8 @@ func (d *Downloader) Download(ctx context.Context, opts DownloadOptions) (Downlo
 }
 
 func (d *Downloader) collectChildren(ctx context.Context, profile, spaceID, parent, parentPath string) ([]Node, error) {
-	data, err := d.run(ctx, profile, "wiki", "nodes", spaceID, "--parent", parent, "--page-size", "50", "--output", "json")
+	data, err := d.run(ctx, profile, "wiki", "+node-list", "--space-id", spaceID, "--parent-node-token", parent,
+		"--page-size", "50", "--page-all", "--page-limit", "0", "--as", "user", "--format", "json")
 	if err != nil {
 		return nil, friendlyCLIError("读取目录", err)
 	}
@@ -296,10 +301,11 @@ func (d *Downloader) downloadNode(ctx context.Context, opts DownloadOptions, nod
 		item.Error = err.Error()
 		return item
 	}
-	args := []string{"wiki", "export", node.Token, "--output", file, "--download-images", "--assets-dir", assets}
+	args := []string{"drive", "+export", "--token", node.Token, "--doc-type", "wiki", "--file-extension", "markdown",
+		"--file-name", filepath.Base(file), "--output-dir", ".", "--overwrite", "--as", "user", "--format", "json"}
 	var err error
 	for attempt := 0; attempt <= opts.Retries; attempt++ {
-		_, err = d.run(ctx, opts.Profile, args...)
+		_, err = d.runInDir(ctx, filepath.Dir(file), opts.Profile, args...)
 		if err == nil {
 			item.Status = "success"
 			return item
@@ -323,13 +329,23 @@ func (d *Downloader) run(ctx context.Context, profile string, args ...string) ([
 	return d.CLI.Run(ctx, args...)
 }
 
+func (d *Downloader) runInDir(ctx context.Context, dir, profile string, args ...string) ([]byte, error) {
+	if profile != "" {
+		args = append(args, "--profile", profile)
+	}
+	if cli, ok := d.CLI.(workingDirCLI); ok {
+		return cli.RunInDir(ctx, dir, args...)
+	}
+	return d.CLI.Run(ctx, args...)
+}
+
 func friendlyCLIError(stage string, err error) error {
 	if err == nil {
 		return nil
 	}
 	msg := err.Error()
 	if strings.Contains(msg, "131005") || strings.Contains(strings.ToLower(msg), "not found") || strings.Contains(strings.ToLower(msg), "unauthorized") {
-		return fmt.Errorf("%s失败：当前 User Token 无权访问该文档，请先执行 feishu-cli auth login 后重试", stage)
+		return fmt.Errorf("%s失败：当前 User Token 无权访问该文档，请先执行 lark-cli auth login --domain all 后重试", stage)
 	}
 	return fmt.Errorf("%s失败：%s", stage, msg)
 }

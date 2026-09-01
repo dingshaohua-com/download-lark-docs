@@ -17,6 +17,10 @@ export function CheckEnvironment(): $CancellablePromise<void> {
     return $Call.ByID(949205415);
 }
 
+export function DefaultDownloadDirectory(): $CancellablePromise<string> {
+    return $Call.ByID(1905382306);
+}
+
 export function SelectOutputDirectory(): $CancellablePromise<string> {
     return $Call.ByID(3452894098);
 }

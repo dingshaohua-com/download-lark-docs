@@ -1,13 +1,13 @@
 [Desktop Entry]
 Version=1.0
 Name=My Product
-Comment=A android-helper application
+Comment=A download-lark-docs application
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/android-helper %u
+Exec=/usr/local/bin/download-lark-docs %u
 Terminal=false
 Type=Application
-Icon=android-helper
+Icon=download-lark-docs
 Categories=Utility;
-StartupWMClass=android-helper
+StartupWMClass=download-lark-docs
 
  

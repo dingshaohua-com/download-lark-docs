@@ -15,11 +15,11 @@
 
 ## 前置条件
 
-确保 `feishu-cli` 在 `PATH` 中，并完成用户授权：
+确保 `lark-cli` 在 `PATH` 中，并完成用户授权：
 
 ```bash
-feishu-cli auth login
-feishu-cli auth status --verify -o json
+lark-cli auth login --domain all
+lark-cli auth status --verify -o json
 ```
 
 ## 开发与构建

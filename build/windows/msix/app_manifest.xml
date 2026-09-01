@@ -16,7 +16,7 @@
   <Properties>
     <DisplayName>My Product</DisplayName>
     <PublisherDisplayName>My Company</PublisherDisplayName>
-    <Description>A android-helper application</Description>
+    <Description>A download-lark-docs application</Description>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
   
@@ -29,10 +29,10 @@
   </Resources>
   
   <Applications>
-    <Application Id="com.example.androidhelper" Executable="android-helper" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="com.example.androidhelper" Executable="download-lark-docs" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="My Product"
-        Description="A android-helper application"
+        Description="A download-lark-docs application"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -41,7 +41,7 @@
       </uap:VisualElements>
       
       <Extensions>
-        <desktop:Extension Category="windows.fullTrustProcess" Executable="android-helper" />
+        <desktop:Extension Category="windows.fullTrustProcess" Executable="download-lark-docs" />
         
         
       </Extensions>
